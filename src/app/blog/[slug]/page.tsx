@@ -1,7 +1,17 @@
 import Link from "next/link";
 
-// Placeholder blog post detail page
-// In a real setup, this would load MDX content from src/content/blog/
+const slugs = [
+  "operators-guide-to-llm-evaluation",
+  "building-ai-products-that-stick",
+  "prompt-management-at-scale",
+  "ai-product-ops-role",
+  "vendor-evaluation-checklist",
+];
+
+export function generateStaticParams() {
+  return slugs.map((slug) => ({ slug }));
+}
+
 export default async function BlogPost({
   params,
 }: {
